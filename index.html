@@ -527,6 +527,31 @@
         padding-top: 175px;
       }
     }
+  
+    /* Selector de platos y promoción */
+    .pedido-controles { display:inline-flex; align-items:center; justify-content:flex-end; gap:5px; flex:none; white-space:nowrap; }
+    .pedido-controles b { min-width:22px; text-align:center; }
+    .pedido-btn { border:0; background:transparent; color:#ed2941; font:700 1.5rem/1 system-ui,sans-serif; width:29px; height:32px; cursor:pointer; border-radius:8px; padding:0; touch-action:manipulation; }
+    .pedido-btn:hover { background:#fff0f1; }
+    .pedido-btn:focus-visible, .premio-cerrar:focus-visible { outline:2px solid #13315c; outline-offset:2px; }
+    .pedido-btn:disabled { visibility:hidden; }
+    .pedido-cantidad { color:#a32138; font-size:.72rem; font-weight:700; }
+    .carta-big li { gap:4px 8px; align-items:center; }
+    .carta-big li > span { flex:1; min-width:0; }
+    .carta-ronda .pedido-controles { justify-content:center; }
+    .pedido-flotante { position:fixed; bottom: max(16px, env(safe-area-inset-bottom)); right:16px; z-index:29; display:flex; align-items:center; justify-content:flex-end; gap:8px; max-width:calc(100vw - 32px); pointer-events:none; }
+    .pedido-flotante[hidden], .pedido-animo[hidden] { display:none; }
+    .pedido-total { background:#13315c; color:white; border:2px solid white; border-radius:999px; padding:12px 18px; box-shadow:0 6px 22px #0b254566; white-space:nowrap; font-size:1.15rem; font-weight:700; }
+    .pedido-animo { background:#fff5d8; color:#713d24; border-radius:18px; padding:10px 12px; font-size:.9rem; font-weight:600; box-shadow:0 4px 15px #0b254533; max-width:240px; }
+    .premio-modal { border:0; border-radius:30px; width:min(380px,calc(100vw - 32px)); max-height:90vh; margin:auto; padding:28px 22px; background:linear-gradient(145deg,#ffe2ea,#fff3d5 55%,#dbf4ee); color:#493052; text-align:center; box-shadow:0 20px 65px #14224a55; }
+    .premio-modal::backdrop { background:#10274499; backdrop-filter:blur(3px); }
+    .premio-modal h2 { font:600 2rem/1.1 'Fredoka',sans-serif; margin:12px 0; }
+    .premio-modal p { margin:8px 0 18px; }
+    .premio-cerrar { border:0; border-radius:999px; padding:12px 26px; background:#a34569; color:white; font:600 1rem 'Outfit',sans-serif; cursor:pointer; }
+    .credito-web { text-align:center; margin:22px auto 0; color:white; font-size:.78rem; font-weight:500; letter-spacing:.04em; text-shadow:0 1px 5px #082a40,0 1px 3px #082a40; padding:8px 4px; }
+    .credito-web a { color:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+    @media(max-width:480px) { .carta-card { padding:18px 12px; } .carta-card li { gap:5px; font-size:.82rem; align-items:center; } .pedido-controles { gap:2px; } .pedido-btn { width:25px; height:34px; } .carta-big li > span { font-size:1rem; } .pedido-total { padding:10px 13px; } .pedido-animo { font-size:.8rem; } }
+
   </style>
 </head>
 <body>
@@ -752,7 +777,29 @@
       </div>
     </section>
 
+    <footer class="credito-web">DISEÑADO POR EFRA <a href="https://extra-power.pro" target="_blank" rel="noopener noreferrer">EXTRA POWER</a> © 2026 - 2027</footer>
   </main>
+  <aside class="pedido-flotante" id="pedido-flotante" hidden aria-label="Total de selección">
+    <span class="pedido-animo" id="pedido-animo" hidden role="status">¡Ánimo, llega a los 100 y tendrás una sorpresa!</span>
+    <span class="pedido-total" id="pedido-total" role="status" aria-live="polite">S/ 0</span>
+  </aside>
+  <dialog class="premio-modal" id="premio-modal" aria-labelledby="premio-titulo">
+    <svg width="156" height="130" viewBox="0 0 156 130" role="img" aria-label="Ilustración de una rebanada de torta con fresa" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="78" cy="111" rx="65" ry="10" fill="#d9c4e9"/>
+      <path d="M23 57 97 25 136 58 62 89Z" fill="#fff6e7" stroke="#bd7891" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M23 57 62 89 62 112 23 80Z" fill="#e6ae76" stroke="#bd7891" stroke-width="2"/>
+      <path d="M62 89 136 58 136 82 62 112Z" fill="#f4c78d" stroke="#bd7891" stroke-width="2"/>
+      <path d="M23 66 62 98 136 67" fill="none" stroke="#f48ca8" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M23 56 62 88 136 57" fill="none" stroke="#fff5f0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M82 38 C64 32 70 13 81 17 C92 5 106 22 95 34 L87 41Z" fill="#e95b7a"/>
+      <path d="M82 18 76 9 86 14 94 7 91 19" fill="#65aa91" stroke="#65aa91" stroke-width="3" stroke-linejoin="round"/>
+      <g fill="#ffe9ae"><circle cx="78" cy="25" r="1.5"/><circle cx="89" cy="29" r="1.5"/><circle cx="85" cy="21" r="1.5"/></g>
+      <g fill="#c18cce"><path d="M18 20 21 28 29 31 21 34 18 42 15 34 7 31 15 28Z"/><path d="M132 12 135 20 143 23 135 26 132 34 129 26 121 23 129 20Z"/></g>
+    </svg>
+    <h2 id="premio-titulo">¡Ganaste 1 postre!</h2>
+    <p>¡Llegaste a los S/ 100 en tu selección!</p>
+    <button class="premio-cerrar" type="button" autofocus>¡Genial!</button>
+  </dialog>
 
   <script>
     const botones = document.querySelectorAll(".nav-btn");
@@ -838,6 +885,65 @@
         };
       });
     });
+
+    const carta = document.getElementById('carta');
+    const flotante = document.getElementById('pedido-flotante');
+    const totalGlobo = document.getElementById('pedido-total');
+    const animo = document.getElementById('pedido-animo');
+    const premio = document.getElementById('premio-modal');
+    let totalPedido = 0, iniciado = false, premioMostrado = false, espera;
+    function revisarInactividad() {
+      clearTimeout(espera);
+      animo.hidden = true;
+      if (!carta.classList.contains('activa') || totalPedido >= 100 || premio.open) return;
+      const alFinal = carta.getBoundingClientRect().bottom <= window.innerHeight + 12;
+      if (!alFinal) return;
+      espera = setTimeout(() => {
+        if (!carta.classList.contains('activa') || totalPedido >= 100 || carta.getBoundingClientRect().bottom > window.innerHeight + 12 || document.hidden) return;
+        iniciado = true;
+        flotante.hidden = false;
+        animo.hidden = false;
+      }, 5000);
+    }
+    function actualizarPedido() {
+      iniciado = true;
+      totalGlobo.textContent = 'S/ ' + totalPedido;
+      flotante.hidden = !carta.classList.contains('activa');
+      if (totalPedido >= 100 && !premioMostrado) {
+        premioMostrado = true;
+        premio.showModal();
+      }
+      revisarInactividad();
+    }
+    function agregarControles(precioNodo, nombre) {
+      const precio = Number(precioNodo.textContent.replace(/[^0-9.]/g, ''));
+      let cantidad = 0;
+      const grupo = document.createElement('span'); grupo.className = 'pedido-controles';
+      const menos = document.createElement('button'); menos.type='button'; menos.className='pedido-btn'; menos.textContent='−'; menos.disabled=true; menos.setAttribute('aria-label','Quitar una unidad de '+nombre);
+      const mas = document.createElement('button'); mas.type='button'; mas.className='pedido-btn'; mas.textContent='+'; mas.setAttribute('aria-label','Agregar una unidad de '+nombre);
+      const indicador = document.createElement('span'); indicador.className='pedido-cantidad'; indicador.hidden=true;
+      const monto = document.createElement('b'); monto.textContent=precioNodo.textContent;
+      grupo.append(menos,monto,mas,indicador);
+      if(precioNodo.tagName==='P') precioNodo.replaceChildren(grupo); else precioNodo.replaceWith(grupo);
+      function cambiar(delta) {
+        if (cantidad+delta<0) return;
+        cantidad+=delta; totalPedido+=precio*delta;
+        menos.disabled=cantidad===0; indicador.hidden=cantidad===0; indicador.textContent='×'+cantidad;
+        actualizarPedido();
+      }
+      mas.addEventListener('click',()=>cambiar(1)); menos.addEventListener('click',()=>cambiar(-1));
+    }
+    carta.querySelectorAll('li > b').forEach(n=>agregarControles(n,n.parentElement.querySelector('span').textContent));
+    carta.querySelectorAll('.carta-ronda .precio').forEach(n=>agregarControles(n,n.parentElement.querySelector('h3').textContent));
+    premio.querySelector('button').addEventListener('click',()=>premio.close());
+    premio.addEventListener('close',revisarInactividad);
+    ['scroll','resize','pointerdown','pointermove','keydown','touchstart'].forEach(evento=>window.addEventListener(evento,revisarInactividad,{passive:true}));
+    document.addEventListener('visibilitychange',revisarInactividad);
+    new MutationObserver(()=>{
+      flotante.hidden = !carta.classList.contains('activa') || !iniciado;
+      revisarInactividad();
+    }).observe(carta,{attributes:true,attributeFilter:['class']});
+
   </script>
 
 </body>
